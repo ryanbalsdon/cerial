@@ -253,7 +253,7 @@ static void cerial_x690_get_float(double value, int *out_exponent, long long *ou
   int exponent = 0;
   double floating_mantissa = frexp(value, &exponent);
   long long mantissa = trunc(ldexp(floating_mantissa, DBL_MANT_DIG));
-  if (signbit(mantissa)) mantissa *= -1;
+  if (mantissa < 0) mantissa = -mantissa;
   exponent = exponent - DBL_MANT_DIG;
   for (int i = 0; i < DBL_MANT_DIG / 8; i++) {
     uint8_t byte = mantissa & 0xFF;
